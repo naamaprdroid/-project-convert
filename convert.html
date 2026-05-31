@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Converter</title>
+</head>
+<body>
+
+    <div class="menu-icon" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">&times;</a>
+    
+    <div class="sidebar-content">
+        <a href="index.html" class="back-home-link">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        
+        <hr> <h3><i class="fas fa-history"></i> History</h3>
+        <ul id="historyList">
+            <li class="empty-msg">No conversions yet...</li>
+        </ul>
+        <button class="clear-btn" onclick="clearHistory()">Clear History</button>
+    </div>
+</div>
+
+    <div class="main-container">
+        <h1> Welcome to your Universal Converter</h1>
+        <h2> this tool helps you convent units quickly!</h2>
+
+        <div class="convert-box">
+            
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab(event, 'length')">Length</button>
+                <button class="tab-btn" onclick="switchTab(event, 'temp')">Temperature</button>
+                <button class="tab-btn" onclick="switchTab(event, 'weight')">Weight</button>
+                <button class="tab-btn" onclick="switchTab(event, 'time')">Time</button>
+            </div>
+
+            <div class="convert-content">
+                
+                <div class="convert-column">
+                    <label class="column-title">From:</label>
+                    <input type="number" id="globalInput" placeholder="0" oninput="processConversion()">
+                    <select id="fromUnit" size="10" onchange="processConversion()">
+                        </select>
+                </div>
+
+                <div class="convert-column">
+                    <label class="column-title">To:</label>
+                    <div id="globalResult" class="result-display">0</div>
+                    <select id="toUnit" size="10" onchange="processConversion()">
+                        </select>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+  // פרטי החיבור המדויקים והמתוקנים ב-100% מהצילום מסך שלך
+  const firebaseConfig = {
+    apiKey: "AIzaSyDDMD6qT1ikYxurLKTPl9oBntKAeZtIoFI",
+    authDomain: "mywebsite-d29a5.firebaseapp.com",
+    projectId: "mywebsite-d29a5",
+    storageBucket: "mywebsite-d29a5.firebasestorage.app",
+    messagingSenderId: "458944583799",
+    appId: "1:458944583799:web:fb34f4fa42535d530b0e72",
+    measurementId: "G-Y1F54CC5VJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  // פונקציית שמירה מעודכנת
+  async function saveConversionToFirebase(fromUnit, toUnit, fromValue, toValue) {
+      try {
+          await addDoc(collection(db, "history"), {
+              fromUnit: fromUnit,
+              toUnit: toUnit,
+              fromValue: Number(fromValue),
+              toValue: Number(toValue),
+              timestamp: serverTimestamp()
+          });
+          console.log("✅ ההמרה נשמרה בהצלחה בענן!");
+          
+          // רענון אוטומטי של הרשימה על המסך מיד לאחר השמירה
+          loadHistoryFromFirebase();
+      } catch (error) {
+          console.error("❌ שגיאה בשמירה ל-Firebase:", error);
+      }
+  }
+
+  // פונקציית טעינה מהענן
+  async function loadHistoryFromFirebase() {
+      const list = document.getElementById("historyList");
+      if (!list) return;
+
+      try {
+          // שליפת הנתונים ממוינים מהחדש לישן
+          const q = query(collection(db, "history"), orderBy("timestamp", "desc"));
+          const querySnapshot = await getDocs(q);
+          
+          list.innerHTML = ""; // ניקוי הרשימה הישנה מהמסך
+
+          if (querySnapshot.empty) {
+              list.innerHTML = '<li class="empty-msg">No conversions yet...</li>';
+              return;
+          }
+
+          querySnapshot.forEach((doc) => {
+              const data = doc.data();
+              const li = document.createElement("li");
+              // שימוש בפורמט ההיסטוריה המקורי שלך
+              li.innerHTML = `<strong>☁️:</strong> ${data.fromValue} ${data.fromUnit} = ${data.toValue} ${data.toUnit}`;
+              list.appendChild(li); 
+          });
+      } catch (error) {
+          console.error("❌ שגיאה בטעינת ההיסטוריה מהענן:", error);
+      }
+  }
+
+  // חיבור הפונקציות לחלון הגלובלי
+  window.saveConversionToFirebase = saveConversionToFirebase;
+  window.loadHistoryFromFirebase = loadHistoryFromFirebase;
+
+  // טעינה ראשונית של ההיסטוריה מהענן ברגע שהדף עולה
+  loadHistoryFromFirebase();
+</script>
+</script>
+</body>
+</html>

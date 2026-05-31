@@ -1,0 +1,211 @@
+button {
+     cursor: pointer;
+     font-size: 5mm;
+     
+     background-color: #d96e94;
+     border-radius: 10px;
+
+    } body {
+    font-family: Arial, sans-serif;
+    background-color:  #ea91b0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.beautiful-text {
+    position: absolute;     /* מנתק את הקופסה מהנעילה של מרכז המסך */
+    top: 30px;              /* מרחק של 40 פיקסלים מהחלק העליון של המסך */
+    left: 50px;            /* הצמדה מלאה לקיר הימני של המסך! (כדי להעביר לשמאל, תחליפי ל-left: 40px) */
+    
+    text-align: right;      /* מיישר את הטקסט שבפנים לימין */
+    max-width: 400px;        /* הקטנתי מעט את הרוחב כדי שיישב יפה בצד כמו כרטיסייה */
+    line-height: 1.6;        /* מרווח נעים בין השורות */
+    background: rgba(255, 255, 255, 0.25); /* רקע לבן שקוף עדין */
+    padding: 60px;           /* שוליים פנימיים */
+    border-radius: 150px;     /* פינות מעוגלות אסתטיות */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* צל קליל */
+    z-index: 10;            /* מוודא שהיא תמיד תצוף מעל הרקע */
+}
+
+/* עיצוב עדין לשורות עצמן בתוך הקופסה */
+
+/* הבועה השמאלית החדשה */
+.right-text {
+    position: absolute;     /* מנתק אותה מהמרכז */
+    top: 30px;              /* אותו גובה כמו הבועה הימנית כדי שיהיה סימטרי */
+   right: 50px;             /* הצמדה מלאה לקיר השמאלי של המסך */
+    text-align: left;       /* מיישר את הטקסט לשמאל (כי זה באנגלית) */
+    direction: ltr;         /* דואג שהמספרים והנקודות יסתדרו משמאל לימין */
+    max-width: 400px;       /* רוחב כרטיסייה מושלם שלא יתפוס יותר מדי מקום */
+    line-height: 1.6;        /* מרווח אוויר נעים בין השורות שלא יהיה גוש */
+    background: rgba(255, 255, 255, 0.25); /* רקע לבן שקוף עדין בדיוק כמו הימנית */
+    padding: 60px;           
+    border-radius: 150px;     
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+    z-index: 10;            
+}
+
+/* עיצוב עדין לשורות בתוך הבועה השמאלית */
+ .right-text p {
+    font-size: 18px;        /* קצת יותר קטן כדי שייכנס יפה */
+    margin: 10px;          
+    color: #333333;          
+}.beautiful-text p {
+    font-size: 18px;
+    margin: 10px ;          /* נותן רווח ספציפי בין הפסקאות */
+    color: #333333;          /* צבע כהה ועדין שקריא טוב על ורוד */
+}
+.start-btn {
+    padding: 14px 45px;
+    background-color: #ffffff;
+    color: #d96e94;          /* צבע טקסט ורוד שתואם לרקע האתר */
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 40px;     /* כפתור עגול ומודרני */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* צל שגורם לו "לצוף" ולהיות בולט */
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* אפקט קטן כשהעכבר עובר מעל הכפתור */
+.start-btn:hover {
+    transform: translateY(-5px); /* הכפתור עולה מעט למעלה כשנוגעים בו */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+.main-container {
+    width: 95%;
+    max-width: 750px;
+    text-align: right;
+}
+h3{
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+h1{
+    color: #000000;
+    margin-bottom: 50px;
+    text-align: center;
+
+}
+
+
+
+/* הקופסה האפורה הראשית מהתמונה */
+.convert-box {
+    background-color: #ededed;
+    border: 1px solid #e7e7e7;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+/* תפריט הלשוניות העליון */
+.tabs-container {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.tab-btn {
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1px solid #b5b5b5;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    background-color:  #ee7fa6; 
+    color: white;
+    transition: 0.2s;
+}
+
+.tab-btn.active {
+    background-color: rgb(236, 236, 236);
+    color:  #eb7da3;
+    border-bottom: 1px solid white;
+}
+
+/* חלוקת התוכן לשני טורים שווים לצד לצד */
+.convert-content {
+    display: flex;
+    gap: 20px;
+    background-color: #e0e0e0;
+}
+
+.convert-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.column-title {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    color: #000;
+}
+
+/* עיצוב תיבת הקלט ותיבת התוצאה */
+input[type="number"], .result-display {
+    padding: 12px;
+    font-size: 20px;
+    border: 1px solid #7a7a7a;
+    border-radius: 6px;
+    background-color: white;
+    box-shadow: inset 0 2px 4px  #d87497(0,0,0,0.1);
+    height: 24px;
+    text-align: left;
+}
+
+.result-display {
+    background-color: #ededed;
+    color: #c7498a;
+    display: flex;
+    align-items: center;
+}
+
+/* עיצוב הרשימות הארוכות והפתוחות */
+select[size] {
+    height: 220px;
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #7a7a7a;
+    border-radius: 6px;
+    background-color: white;
+    box-shadow: 0 2px 5px  #d96e94(0,0,0,0.05);
+    outline: none;
+}
+
+select[size] option {
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+select[size] option:checked {
+    background-color: #cccccc !important;
+    color: rgb(0, 0, 0);
+}
+
+/* --- עיצוב קוד ההיסטוריה שלך --- */
+.menu-icon { position: fixed; top: 20px; left: 20px; z-index: 3000; cursor: pointer; background: #ce5473; padding: 10px; border-radius: 4px; }
+.menu-icon span { display: block; width: 25px; height: 3px; background-color: white; margin: 5px 0; }
+.sidebar { height: 100%; width: 0; position: fixed; z-index: 4000; top: 0; left: 0; background-color: white; overflow-x: hidden; transition: 0.5s; box-shadow: 4px 0 10px rgb(184, 118, 118); border-right: 6px solid #d15b77; }
+.sidebar .closebtn { position: absolute; top: 10px; right: 20px; font-size: 30px; text-decoration: none; color: #6f6f6f; }
+.sidebar-content { padding: 20px; margin-top: 50px; }
+#historyList { list-style: none; padding: 0; text-align: left; }
+#historyList li { padding: 8px 0; border-bottom: 1px solid #000000; font-size: 15px; color: #848484; }
+.clear-btn { background: rgb(255, 255, 255); border: 2px solid #311d24; padding: 8px 15px; font-weight: bold; cursor: pointer; margin-top: 15px; } 
+
+.convert-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ea91b0;
+}
